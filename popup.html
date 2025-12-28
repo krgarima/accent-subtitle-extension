@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slang Clarifier</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Slang Clarifier</h1>
+      <p class="tagline">Real-time subtitle translation</p>
+    </header>
+
+    <section class="api-section">
+      <label for="apiKey">Groq API Key</label>
+      <div class="input-group">
+        <input
+          type="password"
+          id="apiKey"
+          placeholder="Enter your Groq API key"
+          autocomplete="off"
+        >
+        <button id="toggleVisibility" class="icon-btn" title="Toggle visibility">
+          <span id="eyeIcon">👁️</span>
+        </button>
+      </div>
+      <button id="saveKey" class="btn btn-secondary">Save Key</button>
+      <p id="keyStatus" class="status-text"></p>
+    </section>
+
+    <section class="controls-section">
+      <div class="status-indicator">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+
+      <div class="button-group">
+        <button id="startBtn" class="btn btn-primary">
+          <span class="btn-icon">▶</span>
+          Start Capture
+        </button>
+        <button id="stopBtn" class="btn btn-danger" disabled>
+          <span class="btn-icon">■</span>
+          Stop Capture
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <p class="help-text">
+        Open Google Meet or Zoom, then click Start Capture
+      </p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
