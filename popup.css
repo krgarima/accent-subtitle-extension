@@ -165,6 +165,22 @@ header h1 {
   color: #f44336;
 }
 
+.api-link {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #FFD700;
+  text-decoration: none;
+  text-align: center;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.api-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 /* Controls Section */
 .controls-section {
   padding-top: 15px;

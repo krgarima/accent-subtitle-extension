@@ -85,8 +85,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     const url = tab.url || '';
-    if (!url.includes('meet.google.com') && !url.includes('zoom.us')) {
-      showKeyStatus('Open Google Meet or Zoom first', 'error');
+    const supportedSites = [
+      'meet.google.com',
+      'zoom.us',
+      'youtube.com',
+      'teams.microsoft.com',
+      'discord.com',
+      'twitch.tv'
+    ];
+    if (!supportedSites.some(site => url.includes(site))) {
+      showKeyStatus('Open a supported site first', 'error');
       return;
     }
 
