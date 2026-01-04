@@ -55,18 +55,23 @@
     switch (type) {
       case 'interim':
         subtitleElement.classList.add('interim');
-        subtitleElement.innerHTML = cleanText;
+        subtitleElement.textContent = cleanText;
         break;
       case 'final':
         subtitleElement.classList.add('final');
-        subtitleElement.innerHTML = cleanText;
+        subtitleElement.textContent = cleanText;
         break;
       case 'correction':
         subtitleElement.classList.add('correction');
-        subtitleElement.innerHTML = `<span class="correction-indicator">💡</span> ${cleanText}`;
+        subtitleElement.textContent = '';
+        const indicator = document.createElement('span');
+        indicator.className = 'correction-indicator';
+        indicator.textContent = '💡';
+        subtitleElement.appendChild(indicator);
+        subtitleElement.appendChild(document.createTextNode(' ' + cleanText));
         break;
       default:
-        subtitleElement.innerHTML = cleanText;
+        subtitleElement.textContent = cleanText;
     }
 
     overlay.classList.add('visible');
